@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Good Luck Anjali 💖</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    text-align: center;
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+    color: white;
+}
+
+.page {
+    display: none;
+    padding-top: 100px;
+    height: 100vh;
+}
+
+.active {
+    display: block;
+}
+
+h1 {
+    font-size: 50px;
+    animation: glow 2s infinite alternate;
+}
+
+p {
+    font-size: 24px;
+    margin: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    cursor: pointer;
+    margin-top: 30px;
+}
+
+button:hover {
+    background: pink;
+}
+
+/* Glow Animation */
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 30px yellow; }
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* Sparkle */
+.sparkle {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Page 1 -->
+<div class="page active">
+    <h1>Good Luck Anjali 💖</h1>
+    <p>Tomorrow is your English Exam ✨</p>
+    <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page">
+    <h1>You Are Brilliant 🌟</h1>
+    <p>Your hard work will shine brighter than these sparkles ✨</p>
+    <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page">
+    <h1>Believe In Yourself 💪</h1>
+    <p>You have prepared so well. Just stay calm and confident 💕</p>
+    <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page">
+    <h1>All The Best 💐</h1>
+    <p>May your paper go amazing and you score the highest marks 🎉</p>
+    <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- Page 5 -->
+<div class="page">
+    <h1>You Will Rock It 🔥</h1>
+    <p>Go and ace your English Exam, Anjali 💖✨</p>
+</div>
+
+<script>
+let currentPage = 0;
+const pages = document.querySelectorAll('.page');
+
+function nextPage() {
+    pages[currentPage].classList.remove('active');
+    currentPage++;
+    if(currentPage < pages.length) {
+        pages[currentPage].classList.add('active');
+    }
+}
+
+/* Create Floating Hearts */
+setInterval(() => {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 6000);
+}, 500);
+
+/* Create Sparkles */
+setInterval(() => {
+    const sparkle = document.createElement('div');
+    sparkle.classList.add('sparkle');
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(sparkle);
+    setTimeout(() => { sparkle.remove(); }, 2000);
+}, 300);
+</script>
+
+</body>
+</html>
